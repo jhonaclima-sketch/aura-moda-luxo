@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>AURA — Moda de Luxo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#topo">AUR<span>A</span></a>
+  <div class="nav-links">
+    <a href="#colecao">Coleção</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#boutique">A Boutique</a>
+  </div>
+  <button class="bag-btn" id="openBag" aria-label="Abrir sacola">Sacola <span class="bag-count" id="bagCount">0</span></button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="topo">
+  <div class="giant" aria-hidden="true">AURA</div>
+  <div>
+    <p class="eyebrow">Nova coleção · Mármore &amp; Ouro</p>
+    <h1>Não é só uma loja.<br>É uma <em>passarela</em> digital.</h1>
+    <p class="lead">Peças de alta costura flutuando sobre pedestais de mármore, tecidos nobres e acabamento dourado em cada detalhe. Escolha a sua e sinta o luxo antes mesmo de vestir.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-dark" href="#colecao">Ver a coleção</a>
+      <button class="btn btn-ghost" id="heroAdd">Adicionar esta peça</button>
+    </div>
+    <div class="hero-stats">
+      <div><b>+40</b><span>Países atendidos</span></div>
+      <div><b>100%</b><span>Tecidos nobres</span></div>
+      <div><b>12x</b><span>Sem juros</span></div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="piece-wrap" id="pieceWrap"></div>
+    <div class="pedestal" aria-hidden="true">
+      <div class="ped-top"></div><div class="ped-body"></div><div class="ped-shadow"></div>
+    </div>
+    <div class="piece-info"><b id="pieceName"></b><span id="piecePrice"></span></div>
+    <div class="stage-nav">
+      <button class="arrow" id="prevPiece" aria-label="Peça anterior">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="arrow" id="nextPiece" aria-label="Próxima peça">→</button>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- DIFERENCIAIS -->
+<section id="diferenciais">
+  <div class="sec-head reveal">
+    <div><p class="eyebrow">A experiência AURA</p><h2>Luxo em <em>cada detalhe</em></h2></div>
+    <p>Da escolha do tecido à caixa que chega na sua porta: tudo pensado para você se sentir numa passarela.</p>
+  </div>
+  <div class="wrap perks">
+    <article class="perk reveal">
+      <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+      <h3>Envio para todo o mundo</h3>
+      <p>Entregamos em mais de 40 países com embalagem premium, rastreio em tempo real e frete grátis em pedidos acima de R$ 1.500.</p>
+    </article>
+    <article class="perk reveal">
+      <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3h12l3 5-9 13L3 8l3-5Z"/><path d="M3 8h18M9.5 8 12 21 14.5 8M6 3l3.5 5M18 3l-3.5 5"/></svg></div>
+      <h3>Qualidade premium</h3>
+      <p>Cetim de seda, tule francês e alfaiataria sob medida. Cada peça passa por inspeção manual antes de sair do ateliê.</p>
+    </article>
+    <article class="perk reveal">
+      <div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg></div>
+      <h3>Pagamentos seguros</h3>
+      <p>Pix, cartão em até 12x sem juros e compra protegida do clique à entrega. Troca gratuita em até 30 dias.</p>
+    </article>
+  </div>
+</section>
+
+<!-- COLEÇÃO -->
+<section id="colecao" style="padding-top:20px">
+  <div class="sec-head">
+    <div><p class="eyebrow">Coleção Mármore &amp; Ouro</p><h2>As peças da <em>passarela</em></h2></div>
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="todos">Todas</button>
+      <button class="chip" data-f="vestidos">Vestidos</button>
+      <button class="chip" data-f="alfaiataria">Alfaiataria</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="carousel"><div class="track" id="track"></div></div>
+    <div class="car-nav">
+      <button class="arrow" id="carPrev" aria-label="Anterior">←</button>
+      <span class="car-pos" id="carPos"></span>
+      <button class="arrow" id="carNext" aria-label="Próxima">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE -->
+<section id="boutique">
+  <div class="wrap editorial">
+    <figure class="ed-photo reveal">
+      <img id="edImg" src="boutique.jpg" alt="Interior da boutique AURA, com mármore, dourado e araras de roupas de luxo">
+      <figcaption>A boutique AURA</figcaption>
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow">O espaço</p>
+      <h2>Mármore, dourado<br>e <em>silêncio</em> de galeria</h2>
+      <p>Nossa boutique foi desenhada como uma galeria de arte: pedestais de mármore, luz quente sobre o dourado e poucas peças expostas — porque luxo de verdade não precisa gritar.</p>
+      <p>Na loja online, trouxemos a mesma sensação: as peças flutuam, a página respira e você desfila pela coleção no seu ritmo.</p>
+      <ul class="ed-list">
+        <li>Atendimento personalizado com stylist, online ou na boutique</li>
+        <li>Ajustes de caimento gratuitos na primeira compra</li>
+        <li>Embalagem presenteável com caixa rígida e fita dourada</li>
+      </ul>
+      <a class="btn btn-dark" href="#colecao">Desfilar pela coleção</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <blockquote>“Elegância é a única beleza que nunca desvanece.”</blockquote>
+  <cite>Audrey Hepburn · Espírito AURA</cite>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <a class="logo" href="#topo">AUR<span>A</span></a>
+      <p>Moda de luxo em mármore e ouro. Uma passarela digital para vestir presença, não só roupa.</p>
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <a href="#colecao">Coleção</a><a href="#diferenciais">Diferenciais</a><a href="#boutique">A Boutique</a>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <a href="https://wa.me/5542999999999" target="_blank" rel="noopener">WhatsApp da loja</a>
+      <a href="mailto:contato@aura.example.com">contato@aura.example.com</a>
+      <a href="#topo">Seg a sáb · 10h às 20h</a>
+    </div>
+  </div>
+  <div class="copy"><span>© 2026 AURA Moda Luxo</span><span>Preços e contato de exemplo — troque pelos reais.</span></div>
+</footer>
+
+<!-- SACOLA -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola de compras">
+  <header><h3>Sua sacola</h3><button class="x" id="closeBag" aria-label="Fechar sacola">✕</button></header>
+  <div class="ship" id="shipMsg"></div>
+  <div class="items" id="items"></div>
+  <footer>
+    <div class="tot"><span>Subtotal</span><span id="subTotal">R$ 0,00</span></div>
+    <div class="tot"><span>Frete</span><span id="shipVal">—</span></div>
+    <div class="tot grand"><span>Total</span><span id="grandTotal">R$ 0,00</span></div>
+    <button class="checkout" id="checkout" disabled>Finalizar pelo WhatsApp</button>
+    <p class="note">Pagamento seguro · Pix ou até 12x sem juros · Troca em 30 dias</p>
+  </footer>
+</aside>
+
+<!-- DETALHE -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <img id="mImg" src="vestido.webp" alt="Peça da coleção AURA">
+    <div class="info">
+      <button class="x" id="closeModal" aria-label="Fechar detalhes">✕</button>
+      <p class="lbl" id="mCat"></p>
+      <h3 id="mName"></h3>
+      <p class="price" id="mPrice"></p>
+      <p class="desc" id="mDesc"></p>
+      <p class="lbl">Tamanho</p>
+      <div class="sizes" id="mSizes"></div>
+      <button class="checkout" id="mAdd">Adicionar à sacola</button>
+      <p class="note" style="text-align:left">Envio mundial · Embalagem premium · Ajuste gratuito</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
